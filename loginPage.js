@@ -7,7 +7,7 @@ export class LoginPage {
       await this.page.goto('https://bus.ixigo.com/');
       const frame = await this.page.frameLocator('#sso-frame');
       await frame.getByRole('textbox', { name: 'Mobile no.' }).click();
-      await frame.getByRole('textbox', { name: 'Mobile no.' }).fill('8328128650');
+      await frame.getByRole('textbox', { name: 'Mobile no.' }).fill('9502215188');
       await frame.getByRole('button', { name: 'Continue' }).click();
     }
 }

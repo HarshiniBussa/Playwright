@@ -3,6 +3,7 @@ import { expect } from '@playwright/test';
 import { BusSearchLocators } from '../pages/busSearchLocators.js';
 import { parse } from 'date-fns';
 
+// Page Object Model class for sorting buses by price
 export class BusSortByPricePage {
   constructor(page) {
     this.page = page;
@@ -10,11 +11,7 @@ export class BusSortByPricePage {
     this.sortByPrice = this.page.getByText('Price').first()
   }
 
-  async navigate() {
-    await this.page.goto("https://bus.ixigo.com/");
-    await this.page.screenshot({ path: 'screenshots/sortByPrice/navigate.png', fullPage: false });
-  }
-
+  // Enters the source city into the "From" input field 
   async enterSourceCity(sourceCity) {
     await this.locators.fromStationInput.click();
     await this.locators.fromStationInput.fill(sourceCity);
@@ -22,13 +19,17 @@ export class BusSortByPricePage {
     await this.page.screenshot({ path: 'screenshots/sortByPrice/sourceCity.png', fullPage: false });
   }
 
-  async enterDestinationCity(destinationCity) {
+  // Enters the destination city into the "To" input field 
+  async enterDestinationCity(destinationCity, testInfo) {
     await this.locators.toStationInput.click();
     await this.locators.toStationInput.fill(destinationCity);
     await this.page.getByText(destinationCity, { exact: true }).click();
     await this.page.screenshot({ path: 'screenshots/sortByPrice/destinationCity.png', fullPage: false });
+    const destinationSearchscreenshot = await this.page.screenshot()
+    testInfo?.attach?.("Destination search Screenshot",{body : destinationSearchscreenshot, contentType : "image/png"})
   }
   
+  // Selects the travel date 
   async selectTravelDate(travelDate) {
     await this.locators.travelDateInput.click();
     const date = parse(travelDate, 'dd/MM/yyyy', new Date());
@@ -37,16 +38,21 @@ export class BusSortByPricePage {
     await this.page.screenshot({ path: 'screenshots/sortByPrice/travelDate.png', fullPage: false });
   }
   
+  // Clicks the search button 
   async clickSearch() {
     await this.locators.searchButton.click();
     await this.page.screenshot({ path: 'screenshots/sortByPrice/searchClicked.png', fullPage: false });
   }
 
-  async sorting() {
+  // Applies sorting by price
+  async sorting(testInfo) {
     await this.sortByPrice.click();
     await this.page.screenshot({ path: 'screenshots/sortByPrice/sortedByPrice.png', fullPage: true });
+    const clickSearchscreenshot = await this.page.screenshot()
+    testInfo?.attach?.("Click search Screenshot",{body : clickSearchscreenshot, contentType : "image/png"})
   }
 
+  // Verifies that bus prices are sorted in ascending order
   async sortResultsDisplayed() {
         // Wait for fare elements to be visible
         await this.page.waitForSelector('strong.h5.fare span');

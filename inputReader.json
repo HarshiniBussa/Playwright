@@ -1,12 +1,12 @@
 [
-    {
-      "sourceCity": "@31",
-      "destinationCity": "#123",
-      "travelDate": "14/10/2025"
-    },
-    {
-      "sourceCity": "121",
-      "destinationCity": "0",
-      "travelDate": "20/10/2025"
-    }
+  {
+    "sourceCity": "@31",
+    "destinationCity": "#123",
+    "travelDate": "14/10/2025"
+  },
+  {
+    "sourceCity": "121",
+    "destinationCity": "0",
+    "travelDate": "20/10/2025"
+  }
 ]
