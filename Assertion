@@ -1,0 +1,107 @@
+//DATA READING
+Viva lo sir adigina question ki simple ga, clear ga cheppali. Ikkada "const date = parse(dateStr, 'dd/MM/yyyy', new Date());" line gurinchi cheppali ante, ila cheppandi:
+
+✅ Viva lo cheppali anedi (Telugu + English mix for clarity):
+	Sir, parse ane function date-fns library lo untundi.
+	Idi dateStr ane string format lo unna date ni, 'dd/MM/yyyy' format prakaram, JavaScript Date object ga convert chestundi.
+	new Date() ni reference ga vadutundi — ante, time and timezone lanti missing parts ni fill cheyyadaniki use chestundi.
+	Final ga, date lo complete date object untundi, like day, month, year, time.
+
+🧪 Example cheppandi:
+	For example, dateStr = "07/10/2025" ante,
+	parse function idi October 7, 2025 ga convert chestundi.
+	date.getDate() ante 7, date.getMonth() ante 9 (October), date.getFullYear() ante 2025 vastundi.
+
+🗣️ Short Answer (English lo cheppali ante):
+	"parse converts a date string like '07/10/2025' into a JavaScript Date object using the format 'dd/MM/yyyy'.
+	The third argument new Date() is used as a reference to fill in missing time or timezone details."
+
+Ila cheppandi confident ga, example tho clarity istundi. Inka practice cheyyali ante nenu viva questions prepare cheyyagalanu. Cheppandi, ready cheddama?
+
+==================================================================================
+//BusPartnerFilterPage 
+
+Absolutely! Viva lo sir ki clear ga cheppadaniki, nenu ee method ni step-by-step Telugu lo explain chesthanu. Ikkada manam chusthunna method:
+async assertBusPartner(busPartner) {
+  const allheadings = await this.busHeadings.all();
+  for (const heading of allheadings) {
+    const text = await heading.textContent();
+    expect(text.trim()).toMatch(new RegExp(`^${busPartner}`));
+  }
+  console.log(`All displayed buses are from '${busPartner}'`);
+}
+🧠 Viva lo cheppali anedi — Telugu lo Explanation:
+🔹 Purpose of the Method:
+	Sir, ee method lo manam bus partner filter apply chesaka, screen lo display ayye bus names anni correct bus partner tho match avutunnaya leda ani check chesthunnam.
+
+🔹 Line-by-Line Explanation:
+1️⃣ const allheadings = await this.busHeadings.all();
+	Ikkada h5.title ane HTML element lo unna bus names anni collect chesthunnam.
+	this.busHeadings lo page lo visible ayye bus titles untayi.
+	.all() valla anni headings ni oka array lo store chesthunnam.
+2️⃣ for (const heading of allheadings) {
+	Ikkada loop vesi, prathi bus heading ni okkati okkati ga teesukuntunnam.
+3️⃣ const text = await heading.textContent();
+	Ikkada prathi heading lo unna text ni (bus name) extract chesthunnam.
+	Example: "KPN Travels" or "SRS Travels".
+4️⃣ expect(text.trim()).toMatch(new RegExp(\^${busPartner}`));`
+	Ikkada expect ane Playwright test assertion use chesi, bus name correct ga match avutundha leda check chesthunnam.
+	text.trim() valla unnecessary spaces remove avutayi.
+	new RegExp(\^${busPartner}`)` valla bus name busPartner tho start avutundha ani check chesthunnam.
+	Example: busPartner = "KPN" ayithe, "KPN Travels" ane heading match avutundi.
+5️⃣ console.log(...)
+	Ikkada console lo message print chesthunnam:
+	"All displayed buses are from 'KPN'" — ante filter correct ga apply ayindi ani confirmation.
+
+🗣️ Viva lo Short Answer:
+	Sir, assertBusPartner method lo manam bus partner filter apply chesaka, screen lo display ayye bus names anni correct bus partner tho match avutunnaya leda check chesthunnam.
+	h5.title lo unna bus names ni collect chesi, prathi heading lo text ni extract chesi, expect valla match avutundha leda validate chesthunnam.
+
+Inka viva ki practice cheyyali ante, nenu miku sample questions kuda prepare cheyyagalanu. Cheppandi, ready cheddama?
+==================================================================================
+//busSortByPricePage
+Viva lo sir ki clear ga cheppali ante, ee method ni step-by-step Telugu lo explain cheddam. Ikkada sortResultsDisplayed() method lo manam bus fares ni collect chesi, ascending order lo sort ayya leda ani check chesthunnam.
+
+🧠 Viva lo cheppali anedi — Telugu lo Explanation:
+🔹 Method Name: sortResultsDisplayed()
+	Sir, ee method lo "Sort by Price" click chesaka, bus fares correct ga ascending order lo arrange ayyaya leda ani validate chesthunnam.
+
+🔍 Line-by-Line Explanation:
+1️⃣ await this.page.waitForSelector('strong.h5.fare span');
+	Ikkada manam bus fare display ayye HTML element (strong.h5.fare span) visible avvadaniki wait chesthunnam.
+	Ante, page loading complete ayyaka prices kanipinchali ani check chesthunnam.
+
+2️⃣ const fareElements = await this.page.$$('strong.h5.fare span');
+	Ikkada page lo unna anni bus fare elements ni collect chesthunnam.
+	$$ valla multiple elements ni array ga teesukuntam.
+
+3️⃣ const prices = [];
+	Empty array create chesthunnam, fare prices ni store cheyyadaniki.
+
+4️⃣ Loop: for (const element of fareElements) { ... }
+	Ikkada prathi fare element ni loop lo teesukoni, price extract chesthunnam.
+Inside Loop:
+	• const priceText = await element.textContent();
+→ Bus fare text ni (e.g., "₹899") extract chesthunnam.
+	• const price = parseInt(priceText.replace(/[^\d]/g,''),10);
+→ "₹899" lo ₹ symbol ni remove chesi, number matrame teesukuntunnam.
+→ parseInt("899", 10) valla integer ga convert chesthunnam.
+	• prices.push(price);
+→ Final ga price ni array lo store chesthunnam.
+
+5️⃣ const sortedPrices = prices.slice().sort((a, b) => a - b);
+	Ikkada prices array ni copy chesi, sort() valla ascending order lo arrange chesthunnam.
+	slice() valla original array modify avvakunda, copy lo sort chesthunnam.
+
+6️⃣ expect(prices).toEqual(sortedPrices);
+	Ikkada Playwright test assertion use chesi, original prices array already sorted lo unda leda check chesthunnam.
+	If match avutundi ante, sorting correct ga jarigindi ani confirm avutundi.
+
+7️⃣ console.log("Price are displayed in ascending order");
+	Console lo message print chesthunnam — sorting success ayindi ani.
+
+🗣️ Viva lo Short Answer:
+	Sir, sortResultsDisplayed() method lo manam bus fares ni collect chesi, vatini ascending order lo sort chesi, original order tho compare chesthunnam.
+	If match avutundi ante, "Sort by Price" functionality correct ga panichesthundi ani confirm chesthunnam.
+
+
